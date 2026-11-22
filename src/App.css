@@ -1,0 +1,251 @@
+/* ============================================================
+   BASE / RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Clear Sans", "Helvetica Neue", Arial, sans-serif;
+  background: #121213;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   APP LAYOUT
+   - min-height + safe area handling for notched phones
+   ============================================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  min-height: 100dvh; /* modern mobile viewport (avoids URL bar jump) */
+  padding: 0 8px env(safe-area-inset-bottom, 8px);
+  gap: 8px;
+}
+
+header {
+  display: flex;
+  justify-content: center;
+  background: tomato;
+  border-radius: 10px;
+}
+
+header h1 {
+  letter-spacing: clamp(2px, 1.2vw, 6px);
+  font-size: clamp(3.1rem, 6vw, 3.75rem);
+  padding: 10px 20px;
+  margin: 0;
+}
+
+/* ============================================================
+   BOARD — fluid grid that never overflows width or height
+   ============================================================ */
+.board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  width: min(90vw, 350px);
+  max-width: 350px;
+  padding: 8px 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  aspect-ratio: 1 / 1;          /* perfectly square at any size */
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #3a3a3c;
+  font-size: clamp(1.2rem, 6vw, 2rem);
+  font-weight: bold;
+  text-transform: uppercase;
+  user-select: none;
+  transition: transform 0.12s ease, background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tile--filled  { border-color: #565758; animation: pop 0.1s; }
+.tile--correct { background: #538d4e; border-color: #538d4e; color: #fff; }
+.tile--present { background: #b59f3b; border-color: #b59f3b; color: #fff; }
+.tile--absent  { background: #3a3a3c; border-color: #3a3a3c; color: #fff; }
+
+@keyframes pop {
+  0%   { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================================
+   KEYBOARD — shrinks gracefully on narrow screens
+   ============================================================ */
+.keyboard {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.key {
+  flex: 1 1 0;                 /* equal-width keys per row */
+  max-width: 43px;
+  height: clamp(38px, 8vh, 52px);
+  min-width: 0;
+  background: #818384;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: clamp(0.65rem, 2.5vw, 0.95rem);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;   
+  transition: background 0.2s ease, transform 0.05s ease;
+}
+
+.key-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;   /* clicks pass through to the button */
+}
+
+.key:active { transform: scale(0.94); }
+
+.key--enter {
+  flex: 1.6 1 0;               /* ENTER take more space */
+  max-width: 66px;
+  font-size: clamp(0.60rem, 2vw, 0.90rem);
+  background: yellow;
+  color: #000;
+}
+
+.key--backspace {
+  flex: 1.6 1 0;
+  max-width: 66px;       /* BACKSPACE takes more space */
+  background: red;
+}
+
+
+.key--correct { background: #538d4e; }
+.key--present { background: #b59f3b; }
+.key--absent  { background: #3a3a3c; }
+
+/* ============================================================
+   MODAL — centered, responsive, scroll-safe on tiny screens
+   ============================================================ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal {
+  background: #1a1a1b;
+  border: 1px solid #3a3a3c;
+  border-radius: 10px;
+  padding: clamp(20px, 5vw, 40px) clamp(24px, 7vw, 56px);
+  text-align: center;
+  width: min(92vw, 380px);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  margin: 0 0 8px;
+}
+
+.modal p {
+  font-size: clamp(0.9rem, 3.5vw, 1rem);
+}
+
+.restart-btn {
+  margin-top: 16px;
+  padding: 12px 24px;
+  min-height: 44px;             /* touch-friendly tap target */
+  background: #538d4e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: clamp(0.85rem, 3.5vw, 1rem);
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.restart-btn:hover { filter: brightness(1.1); }
+
+/* ============================================================
+   BREAKPOINTS
+   ============================================================ */
+
+/* Small phones (≤ 380px) — tighten gaps so 5 tiles + gaps fit */
+@media (max-width: 380px) {
+  .board,
+  .keyboard { gap: 4px; }
+  .row { gap: 4px; }
+  .keyboard-row { gap: 3px; }
+  .tile { border-width: 2px; }
+}
+
+/* Landscape phones / short screens — shrink board height */
+@media (max-height: 640px) {
+  .app { gap: 4px; }
+  .board { width: min(60vw, 300px); padding: 4px 0; }
+  header h1 { padding: 6px 16px; }
+  .key { height: clamp(32px, 7vh, 44px); }
+}
+
+/* Tablets and up — comfortable fixed size, centered */
+@media (min-width: 768px) {
+  .board { width: 350px; }
+  .tile { font-size: 2rem; }
+}
+
+/* Large desktops — keep it from looking lost */
+@media (min-width: 1200px) {
+  .app { justify-content: center; gap: 16px; }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
