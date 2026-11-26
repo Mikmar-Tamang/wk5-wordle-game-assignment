@@ -1,6 +1,4 @@
-/* ============================================================
-   BASE / RESET
-   ============================================================ */
+ /* BASE / RESET */
 *,
 *::before,
 *::after {
@@ -22,10 +20,7 @@ body {
   overflow-x: hidden;
 }
 
-/* ============================================================
-   APP LAYOUT
-   - min-height + safe area handling for notched phones
-   ============================================================ */
+/*APP LAYOUT - min-height + safe area handling for notched phones*/
 .app {
   display: flex;
   flex-direction: column;
@@ -51,9 +46,7 @@ header h1 {
   margin: 0;
 }
 
-/* ============================================================
-   BOARD — fluid grid that never overflows width or height
-   ============================================================ */
+/* BOARD — fluid grid that never overflows width or height*/
 .board {
   display: grid;
   grid-template-rows: repeat(6, 1fr);
@@ -94,9 +87,7 @@ header h1 {
   100% { transform: scale(1); }
 }
 
-/* ============================================================
-   KEYBOARD — shrinks gracefully on narrow screens
-   ============================================================ */
+/* KEYBOARD — shrinks gracefully on narrow screens */
 .keyboard {
   width: 100%;
   max-width: 500px;
@@ -113,7 +104,7 @@ header h1 {
 }
 
 .key {
-  flex: 1 1 0;                 /* equal-width keys per row */
+  flex: 1 1 0;     /* equal-width keys per row */
   max-width: 43px;
   height: clamp(38px, 8vh, 52px);
   min-width: 0;
@@ -160,9 +151,7 @@ header h1 {
 .key--present { background: #b59f3b; }
 .key--absent  { background: #3a3a3c; }
 
-/* ============================================================
-   MODAL — centered, responsive, scroll-safe on tiny screens
-   ============================================================ */
+/* MODAL — centered, responsive, scroll-safe on tiny screens */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -210,9 +199,7 @@ header h1 {
 
 .restart-btn:hover { filter: brightness(1.1); }
 
-/* ============================================================
-   BREAKPOINTS
-   ============================================================ */
+/* BREAKPOINTS */
 
 /* Small phones (≤ 380px) — tighten gaps so 5 tiles + gaps fit */
 @media (max-width: 380px) {

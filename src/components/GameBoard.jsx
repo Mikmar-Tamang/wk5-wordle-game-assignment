@@ -1,5 +1,6 @@
 import Row from "./Row";
 
+// Builds the six-row game board from submitted guesses and the current guess.
 function GameBoard({
   pastGuesses,
   evaluations,
@@ -9,6 +10,7 @@ function GameBoard({
   return (
     <div className="board">
       {Array.from({ length: 6 }).map((_, rowIndex) => {
+        // Render submitted guesses with their evaluation colors.
         if (rowIndex < pastGuesses.length) {
           return (
             <Row
@@ -18,9 +20,11 @@ function GameBoard({
             />
           );
         }
+        // Show the guess currently being entered in the active row.
         if (rowIndex === activeRow) {
           return <Row key={rowIndex} guess={currentGuess} />;
         }
+        // Render remaining rows as empty tiles.
         return <Row key={rowIndex} />;
       })}
     </div>
